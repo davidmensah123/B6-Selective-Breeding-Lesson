@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selective Breeding - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .step-active {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+        }
+
+        .pulse { animation: pulse-soft 2s infinite ease-in-out; }
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .progress-input:focus {
+            outline: none;
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+        }
+
+        .feedback-box {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header -->
+    <header class="gradient-bg py-12 px-6 text-center border-b border-green-100">
+        <h1 class="text-[32px] font-bold text-green-800 mb-4">Selective Breeding</h1>
+        <p class="text-lg text-green-700 max-w-2xl mx-auto">Learn how humans have shaped the world's plants and animals over thousands of years through artificial selection.</p>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
+        
+        <!-- Learning Objectives -->
+        <section id="objectives" class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold flex items-center gap-2">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Learning Objectives
+                </h2>
+                <ul class="space-y-3 text-slate-600">
+                    <li class="flex gap-2"><span>•</span> Describe the process of selective breeding.</li>
+                    <li class="flex gap-2"><span>•</span> Explain the benefits and risks of selective breeding.</li>
+                </ul>
+                <div class="pt-4">
+                    <h3 class="font-semibold text-slate-400 uppercase text-xs mb-2">Keywords</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-200 rounded text-sm">Inbreeding</span>
+                        <span class="px-3 py-1 bg-slate-200 rounded text-sm">Selective breeding</span>
+                        <span class="px-3 py-1 bg-slate-200 rounded text-sm">Domestication</span>
+                        <span class="px-3 py-1 bg-slate-200 rounded text-sm">Artificial Selection</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-green-100 rounded-2xl p-8 flex justify-center">
+                <svg viewBox="0 0 200 200" class="w-48 h-48">
+                    <path d="M100,180 Q100,100 100,20" stroke="#166534" stroke-width="2" fill="none"/>
+                    <ellipse cx="100" cy="40" rx="15" ry="25" fill="#facc15" />
+                    <ellipse cx="100" cy="80" rx="12" ry="20" fill="#facc15" opacity="0.8" />
+                    <text x="50%" y="195" text-anchor="middle" font-size="10" fill="#166534" font-weight="bold">Artificial Selection</text>
+                </svg>
+            </div>
+        </section>
+
+        <hr class="border-slate-200">
+
+        <!-- Definition Section -->
+        <section id="definition" class="space-y-6">
+            <h2 class="text-3xl font-bold text-center">What is Selective Breeding?</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-4">
+                    <p class="leading-relaxed">
+                        Humans have farmed wild plants and animals for thousands of years to produce edible crops and domesticated animals. 
+                    </p>
+                    <div class="p-4 bg-blue-50 border-l-4 border-blue-500 italic">
+                        "Farmers pick the best individuals and breed them over many generations."
+                    </div>
+                    <p>This process, also known as <strong>artificial selection</strong>, is how we have obtained various breeds of cats, dogs, rice, and corn.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="card p-4 text-center">
+                        <span class="text-4xl">🐺</span>
+                        <div class="text-xs font-bold mt-2">WOLF</div>
+                        <div class="text-green-600">➔</div>
+                        <span class="text-4xl">🐕</span>
+                        <div class="text-xs">DOG</div>
+                    </div>
+                    <div class="card p-4 text-center">
+                        <span class="text-4xl">🌾</span>
+                        <div class="text-xs font-bold mt-2">WILD GRASS</div>
+                        <div class="text-green-600">➔</div>
+                        <span class="text-4xl">🌽</span>
+                        <div class="text-xs">CORN</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="space-y-8 bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <h2 class="text-3xl font-bold">The Process of Selective Breeding</h2>
+            <p class="text-slate-600">Follow the steps to see how a farmer produces chickens that lay larger eggs.</p>
+            
+            <div class="grid md:grid-cols-4 gap-4">
+                <div id="step1" class="p-4 border-2 rounded-xl transition-all cursor-pointer" onclick="showStep(1)">
+                    <div class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mb-2">1</div>
+                    <h3 class="font-semibold mb-1">Decide</h3>
+                    <p class="text-xs text-slate-500">Choose the characteristic of interest (e.g., egg size).</p>
+                </div>
+                <div id="step2" class="p-4 border-2 rounded-xl transition-all cursor-pointer" onclick="showStep(2)">
+                    <div class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mb-2">2</div>
+                    <h3 class="font-semibold mb-1">Select Parents</h3>
+                    <p class="text-xs text-slate-500">Choose two parents that have this characteristic.</p>
+                </div>
+                <div id="step3" class="p-4 border-2 rounded-xl transition-all cursor-pointer" onclick="showStep(3)">
+                    <div class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mb-2">3</div>
+                    <h3 class="font-semibold mb-1">Breed & Filter</h3>
+                    <p class="text-xs text-slate-500">Select offspring with the trait for the next generation.</p>
+                </div>
+                <div id="step4" class="p-4 border-2 rounded-xl transition-all cursor-pointer" onclick="showStep(4)">
+                    <div class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mb-2">4</div>
+                    <h3 class="font-semibold mb-1">Repeat</h3>
+                    <p class="text-xs text-slate-500">Repeat over many generations until traits are consistent.</p>
+                </div>
+            </div>
+
+            <div id="process-visual" class="h-64 bg-slate-50 rounded-xl flex items-center justify-center border border-dashed border-slate-300 relative overflow-hidden">
+                <div id="visual-content" class="text-center p-8">
+                    <p class="text-slate-400 italic">Click a step above to see the visualization</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Characteristics Table -->
+        <section id="characteristics" class="space-y-8">
+            <h2 class="text-3xl font-bold text-center">Desired Characteristics</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card overflow-hidden">
+                    <div class="bg-blue-600 text-white px-6 py-3 font-bold">In Animals</div>
+                    <ul class="p-6 space-y-4">
+                        <li class="flex items-center gap-4">
+                            <span class="text-2xl">🥛</span>
+                            <div>
+                                <p class="font-semibold">Milk & Meat</p>
+                                <p class="text-sm text-slate-500">Higher yields for food production.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <span class="text-2xl">🥚</span>
+                            <div>
+                                <p class="font-semibold">Egg Production</p>
+                                <p class="text-sm text-slate-500">Larger eggs and more frequent laying.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card overflow-hidden">
+                    <div class="bg-green-600 text-white px-6 py-3 font-bold">In Plants</div>
+                    <ul class="p-6 space-y-4">
+                        <li class="flex items-center gap-4">
+                            <span class="text-2xl">🍎</span>
+                            <div>
+                                <p class="font-semibold">Large Fruit & Flower</p>
+                                <p class="text-sm text-slate-500">Bigger, tastier crops and decorative flowers.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <span class="text-2xl">🛡️</span>
+                            <div>
+                                <p class="font-semibold">Resistance</p>
+                                <p class="text-sm text-slate-500">Natural defense against pests and diseases.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits & Risks -->
+        <section id="pros-cons" class="grid md:grid-cols-2 gap-12">
+            <div class="space-y-6">
+                <h2 class="text-2xl font-bold text-green-700 flex items-center gap-2">
+                    <span class="bg-green-100 p-2 rounded-lg">✅</span> Benefits
+                </h2>
+                <div class="space-y-4">
+                    <div class="flex gap-3">
+                        <div class="mt-1 h-5 w-5 bg-green-500 rounded-full flex-shrink-0 flex items-center justify-center text-white text-[10px]">✓</div>
+                        <p>Produce crops that are resistant to diseases.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="mt-1 h-5 w-5 bg-green-500 rounded-full flex-shrink-0 flex items-center justify-center text-white text-[10px]">✓</div>
+                        <p>Produce new varieties of crops and animals with high quality that may be economically profitable to the farmer.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="mt-1 h-5 w-5 bg-green-500 rounded-full flex-shrink-0 flex items-center justify-center text-white text-[10px]">✓</div>
+                        <p>The cost of selectively breeding animals or plants is affordable.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="mt-1 h-5 w-5 bg-green-500 rounded-full flex-shrink-0 flex items-center justify-center text-white text-[10px]">✓</div>
+                        <p>Produce less harmful animals.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <h2 class="text-2xl font-bold text-red-700 flex items-center gap-2">
+                    <span class="bg-red-100 p-2 rounded-lg">⚠️</span> Risks
+                </h2>
+                <div class="space-y-4">
+                    <div class="flex gap-3">
+                        <div class="mt-1 h-5 w-5 bg-red-500 rounded-full flex-shrink-0 flex items-center justify-center text-white text-[10px]">!</div>
+                        <p>Loss of genetic diversity due to inbreeding which can make organisms susceptible to diseases.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="mt-1 h-5 w-5 bg-red-500 rounded-full flex-shrink-0 flex items-center justify-center text-white text-[10px]">!</div>
+                        <p>Adverse health problems in animals.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="mt-1 h-5 w-5 bg-red-500 rounded-full flex-shrink-0 flex items-center justify-center text-white text-[10px]">!</div>
+                        <p>Mutations can take place which can lead to problems with specific organisms.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="mt-1 h-5 w-5 bg-red-500 rounded-full flex-shrink-0 flex items-center justify-center text-white text-[10px]">!</div>
+                        <p>Some characteristics can be completely eliminated.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check Section -->
+        <section id="progress-check" class="space-y-8 bg-slate-100 p-8 rounded-2xl border border-slate-200">
+            <h2 class="text-3xl font-bold text-center">Progress Check</h2>
+            <p class="text-center text-slate-600">Answer the following questions to check your learning.</p>
+            
+            <div class="space-y-6 max-w-3xl mx-auto">
+                <div class="card p-6">
+                    <p class="font-semibold">1. What is selective breeding?</p>
+                    <textarea id="pc-q1" class="progress-input h-24" placeholder="Type your answer here..."></textarea>
+                    <div id="fb-q1" class="feedback-box"></div>
+                </div>
+                <div class="card p-6">
+                    <p class="font-semibold">2. What is inbreeding?</p>
+                    <textarea id="pc-q2" class="progress-input h-24" placeholder="Type your answer here..."></textarea>
+                    <div id="fb-q2" class="feedback-box"></div>
+                </div>
+                <div class="card p-6">
+                    <p class="font-semibold">3. State three characteristics cows are selectively bred for.</p>
+                    <input id="pc-q3" class="progress-input" placeholder="e.g., Yield, nature, etc.">
+                    <div id="fb-q3" class="feedback-box"></div>
+                </div>
+                <div class="card p-6">
+                    <p class="font-semibold">4. Describe how wild mustard produced broccoli, cabbage, and cauliflower.</p>
+                    <textarea id="pc-q4" class="progress-input h-32" placeholder="Describe the selection process..."></textarea>
+                    <div id="fb-q4" class="feedback-box"></div>
+                </div>
+                <div class="card p-6">
+                    <p class="font-semibold">5. Evaluate the process of selective breeding.</p>
+                    <textarea id="pc-q5" class="progress-input h-32" placeholder="Consider both sides..."></textarea>
+                    <div id="fb-q5" class="feedback-box"></div>
+                </div>
+                <button onclick="checkProgress()" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-lg">Check All Answers</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6 text-center">
+        <p class="mb-2">Selective Breeding Interactive Lesson</p>
+        <p class="text-xs">2023-2024</p>
+    </footer>
+
+    <script>
+        function showStep(step) {
+            document.querySelectorAll('#process [id^="step"]').forEach(el => el.classList.remove('step-active'));
+            document.getElementById('step' + step).classList.add('step-active');
+            const visual = document.getElementById('visual-content');
+            let content = '';
+            switch(step) {
+                case 1: content = `<div class="flex flex-col items-center gap-4"><span class="text-6xl pulse">🎯</span><p class="font-bold text-xl">The Goal: "Giant Eggs"</p></div>`; break;
+                case 2: content = `<div class="flex items-center justify-center gap-12"><span class="text-6xl">🐔</span><span class="text-3xl text-slate-300">+</span><span class="text-6xl">🐓</span></div>`; break;
+                case 3: content = `<div class="flex justify-center gap-4"><span class="text-4xl opacity-30">🐥</span><span class="text-4xl scale-125">🐥</span><span class="text-4xl opacity-30">🐥</span></div>`; break;
+                case 4: content = `<div class="flex gap-2"><span class="text-5xl">🥚</span><span class="text-5xl">🥚</span><span class="text-5xl">🥚</span></div>`; break;
+            }
+            visual.innerHTML = content;
+        }
+
+        function checkProgress() {
+            const checks = [
+                { id: 'q1', keywords: ['breed', 'human', 'trait', 'genetic'], perfect: "Correct! Selective breeding is humans breeding for traits.", partial: "Try mentioning it's human-led." },
+                { id: 'q2', keywords: ['related', 'diversity'], perfect: "Correct! Inbreeding involves closely related individuals.", partial: "Think about how related the individuals are." },
+                { id: 'q3', keywords: ['milk', 'meat', 'nature'], perfect: "Excellent. Common traits include milk, meat, and temperament.", partial: "Think about yield and nature." },
+                { id: 'q4', keywords: ['generations', 'selected', 'structure'], perfect: "Great! Traits were selected over many generations.", partial: "Describe selection over time." },
+                { id: 'q5', keywords: ['profit', 'disease', 'health'], perfect: "Good evaluation of benefits and risks.", partial: "Mention both pros and cons." }
+            ];
+            checks.forEach(check => {
+                const val = document.getElementById('pc-' + check.id).value.toLowerCase();
+                const fb = document.getElementById('fb-' + check.id);
+                fb.style.display = 'block';
+                const matches = check.keywords.filter(k => val.includes(k)).length;
+                if (matches > 1) { fb.innerText = check.perfect; fb.className = "feedback-box bg-green-100 text-green-800"; }
+                else { fb.innerText = check.partial; fb.className = "feedback-box bg-blue-100 text-blue-800"; }
+            });
+        }
+        window.onload = () => showStep(1);
+    </script>
+</body>
+</html>
